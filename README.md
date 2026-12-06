@@ -38,6 +38,16 @@ function MyApp() {
 }
 ```
 
+### Content Security Policy (CSP)
+
+The package injects its component styles at runtime. If your CSP requires a nonce for inline styles, add a meta tag to the document head before loading your app bundle:
+
+```html
+<meta name="csp-nonce" content="RESPONSE_NONCE" />
+```
+
+Replace `RESPONSE_NONCE` with the same fresh, nonce used in your CSP header. The package reads this value when its module loads and applies it to the injected style element. The meta tag is optional when your CSP does not require a style nonce.
+
 ## 🌍 Live Demo
 
 Experience the magic firsthand and customize the confetti to your liking: [Live Demo](https://almond-bongbong.github.io/react-confetti-boom/)

@@ -61,6 +61,16 @@ export default {
       modules: true,
       sourceMap: false,
       use: ['sass'],
+      inject: (cssVariableName) => `
+        if (typeof document !== 'undefined') {
+          const style = document.createElement('style');
+          const nonceMeta = document.querySelector('meta[name="csp-nonce"]');
+          const nonce = nonceMeta && nonceMeta.getAttribute('content');
+          if (nonce) style.setAttribute('nonce', nonce);
+          style.appendChild(document.createTextNode(${cssVariableName}));
+          document.head.appendChild(style);
+        }
+      `,
     }),
   ],
 };
